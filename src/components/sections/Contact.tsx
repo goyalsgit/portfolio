@@ -36,15 +36,6 @@ export function Contact() {
     setStatus('submitting')
     setErrorMessage('')
 
-    // Check if access key is set
-    if (WEB3FORMS_ACCESS_KEY === 'YOUR_ACCESS_KEY_HERE') {
-      // For demo: show success anyway but log warning
-      console.warn('⚠️ Web3Forms access key not set! Get one at https://web3forms.com/')
-      setStatus('success')
-      setFormState({ name: '', email: '', subject: '', message: '' })
-      return
-    }
-
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
