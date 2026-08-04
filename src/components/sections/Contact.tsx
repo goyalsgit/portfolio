@@ -1,23 +1,16 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { Send, Mail, Linkedin, Github, MapPin, Phone, Code2, CheckCircle, AlertCircle, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { siteConfig } from '@/lib/data'
 
-// ============================================
-// HOW TO SET UP (5 minutes):
-// ============================================
-// 1. Go to https://web3forms.com/
-// 2. Enter your email address
-// 3. Click "Create Access Key"
-// 4. Check your email and copy the access key
-// 5. Replace 'YOUR_ACCESS_KEY_HERE' below with your key
-// 6. That's it! Messages will now go to your email
-// ============================================
-
 const WEB3FORMS_ACCESS_KEY = '90af81cc-cb20-4582-8e3c-4690b67e7400'
+
+// Rate limiting: max 3 submissions per hour per session
+const RATE_LIMIT = 3
+const RATE_LIMIT_WINDOW = 60 * 60 * 1000 // 1 hour in ms
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error'
 
@@ -30,11 +23,41 @@ export function Contact() {
   })
   const [status, setStatus] = useState<FormStatus>('idle')
   const [errorMessage, setErrorMessage] = useState('')
+  const [honeypot, setHoneypot] = useState('') // Bot trap - should stay empty
+  const submissionTimestamps = useRef<number[]>([])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setStatus('submitting')
     setErrorMessage('')
+
+    // SPAM PROTECTION 1: Honeypot check (bots fill hidden fields)
+    if (honeypot) {
+      // Pretend success but don't actually submit (fool the bot)
+      setStatus('success')
+      setFormState({ name: '', email: '', subject: '', message: '' })
+      return
+    }
+
+    // SPAM PROTECTION 2: Rate limiting
+    const now = Date.now()
+    // Remove old timestamps outside the window
+    submissionTimestamps.current = submissionTimestamps.current.filter(
+      (timestamp) => now - timestamp < RATE_LIMIT_WINDOW
+    )
+    
+    if (submissionTimestamps.current.length >= RATE_LIMIT) {
+      setStatus('error')
+      setErrorMessage('Too many submissions. Please try again later.')
+      return
+    }
+
+    // SPAM PROTECTION 3: Minimum message length
+    if (formState.message.length < 10) {
+      setStatus('error')
+      setErrorMessage('Please write a longer message (at least 10 characters).')
+      return
+    }
 
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
@@ -55,6 +78,8 @@ export function Contact() {
       const data = await response.json()
 
       if (data.success) {
+        // Track successful submission for rate limiting
+        submissionTimestamps.current.push(Date.now())
         setStatus('success')
         setFormState({ name: '', email: '', subject: '', message: '' })
       } else {
@@ -241,6 +266,17 @@ export function Contact() {
           {/* Form */}
           {(status === 'idle' || status === 'submitting') && (
             <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Honeypot field - hidden from humans, bots fill it */}
+              <input
+                type="text"
+                name="botcheck"
+                className="hidden"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+              />
+
               <div className="space-y-2">
                 <label htmlFor="name" className="text-xs font-medium tracking-wider text-charcoal-700">
                   YOUR NAME *
