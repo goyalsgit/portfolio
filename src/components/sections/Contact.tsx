@@ -17,7 +17,7 @@ import { siteConfig } from '@/lib/data'
 // 6. That's it! Messages will now go to your email
 // ============================================
 
-const WEB3FORMS_ACCESS_KEY = 'YOUR_ACCESS_KEY_HERE' // <-- Replace this!
+const WEB3FORMS_ACCESS_KEY = '90af81cc-cb20-4582-8e3c-4690b67e7400'
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error'
 
