@@ -199,7 +199,7 @@ export function Contact() {
               <div>
                 <p className="text-xs text-charcoal-700/60 tracking-wider">LEETCODE</p>
                 <p className="font-medium group-hover:text-accent-orange transition-colors">
-                  500+ problems solved
+                  700+ problems · rating 1820
                 </p>
               </div>
             </a>

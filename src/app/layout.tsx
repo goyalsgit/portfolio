@@ -1,16 +1,27 @@
 import type { Metadata } from 'next'
 import { siteConfig } from '@/lib/data'
+import { Providers } from '@/components/Providers'
 import './globals.css'
 
 export const metadata: Metadata = {
   title: `${siteConfig.name} | ${siteConfig.title}`,
   description: siteConfig.description,
-  keywords: ['portfolio', 'developer', 'designer', 'web development', 'UI/UX'],
+  keywords: [
+    'Devansh Goyal',
+    'portfolio',
+    'software engineer',
+    'full-stack developer',
+    'AI engineer',
+    'LNMIIT',
+    'BookFlow',
+    'DrishtiQ',
+  ],
   authors: [{ name: siteConfig.name }],
   openGraph: {
     title: `${siteConfig.name} | ${siteConfig.title}`,
     description: siteConfig.description,
     type: 'website',
+    images: ['/projects/bookflow/home.png'],
   },
   twitter: {
     card: 'summary_large_image',
@@ -27,7 +38,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className="min-h-screen">
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   )

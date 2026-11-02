@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { manifesto, education } from '@/lib/data'
 import { GraduationCap, MapPin, Calendar } from 'lucide-react'
+import { SplitText } from '@/components/motion/Reveal'
 
 export function Manifesto() {
   return (
@@ -19,16 +20,10 @@ export function Manifesto() {
           ABOUT ME
         </motion.p>
         
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ delay: 0.1, duration: 0.5 }}
-          className="text-4xl md:text-5xl lg:text-6xl mb-6"
-        >
-          <span className="font-serif font-bold text-charcoal-900">Philosophy</span>{' '}
-          <span className="font-serif italic text-accent-orange">& Background.</span>
-        </motion.h2>
+        <h2 className="text-4xl md:text-5xl lg:text-6xl mb-6">
+          <SplitText text="Philosophy" className="font-serif font-bold text-charcoal-900" />{' '}
+          <SplitText text="& Background." className="font-serif italic text-accent-orange" delay={0.15} />
+        </h2>
         
         <motion.p
           initial={{ opacity: 0, y: 20 }}

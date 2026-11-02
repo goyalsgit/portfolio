@@ -46,7 +46,7 @@ export function Header() {
           <span className="text-2xl transition-transform duration-300 group-hover:rotate-45">◈</span>
           <div className="flex flex-col">
             <span className="font-semibold text-sm tracking-wider">DEVANSH GOYAL</span>
-            <span className="text-[10px] tracking-widest text-charcoal-700/60">CS Student</span>
+            <span className="text-[10px] tracking-widest text-charcoal-700/60">Full-Stack & AI</span>
           </div>
         </Link>
 

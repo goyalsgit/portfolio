@@ -1,36 +1,31 @@
 'use client'
 
-import { motion } from 'framer-motion'
 import { stats, achievements } from '@/lib/data'
+import { CountUp } from '@/components/motion/CountUp'
 
 export function StatsTicker() {
   return (
     <div className="bg-charcoal-900 text-cream-100 py-4 overflow-hidden">
       <div className="section-padding flex items-center gap-8 flex-wrap">
-        {/* Stats */}
         <div className="flex items-center gap-6">
-          <div className="flex items-center gap-2 bg-accent-orange px-4 py-2 rounded-sm">
-            <span className="text-xl font-bold">{stats.problems}</span>
-            <span className="text-xs tracking-wider opacity-80">DSA PROBLEMS</span>
-          </div>
-          <div className="text-center">
-            <span className="text-xl font-bold">{stats.projects}</span>
-            <span className="text-xs tracking-wider opacity-80 ml-1">PROJECTS</span>
-          </div>
-          <div className="text-center">
-            <span className="text-xl font-bold">{stats.experience}</span>
-            <span className="text-xs tracking-wider opacity-80 ml-1">CODING</span>
-          </div>
+          {stats.map((stat, i) => (
+            <div
+              key={stat.label}
+              className={i === 0 ? 'flex items-center gap-2 bg-accent-orange px-4 py-2 rounded-sm' : 'flex items-center gap-1'}
+            >
+              <CountUp value={stat.value} className="text-xl font-bold tabular-nums" />
+              <span className="text-xs tracking-wider opacity-80 ml-1">{stat.label}</span>
+            </div>
+          ))}
         </div>
 
-        {/* Divider */}
         <div className="hidden md:block w-px h-8 bg-cream-100/20" />
 
-        {/* Achievements ticker */}
-        <div className="flex-1 overflow-hidden">
-          <div className="flex items-center gap-8 whitespace-nowrap animate-[ticker_25s_linear_infinite]">
+        {/* Edge-faded marquee; pauses on hover */}
+        <div className="flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+          <div className="flex w-max items-center gap-10 whitespace-nowrap animate-ticker hover:[animation-play-state:paused]">
             {[...achievements, ...achievements].map((achievement, index) => (
-              <div key={index} className="flex items-center gap-2">
+              <div key={index} className="flex items-center gap-2" aria-hidden={index >= achievements.length}>
                 <span className="text-xl">{achievement.icon}</span>
                 <div className="text-xs">
                   <p className="font-medium">{achievement.title}</p>

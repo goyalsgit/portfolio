@@ -10,7 +10,15 @@
   }
   
   body {
-    @apply bg-cream-100 text-charcoal-900 font-sans antialiased;
+    @apply bg-cream-100 text-charcoal-900 font-sans antialiased select-none;
+  }
+
+  /* Text on the page isn't selectable, but form fields must stay usable */
+  input,
+  textarea,
+  select,
+  [contenteditable='true'] {
+    @apply select-text;
   }
 
   ::selection {
