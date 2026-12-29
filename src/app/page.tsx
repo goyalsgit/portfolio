@@ -10,6 +10,7 @@ import { Skills } from '@/components/sections/Skills'
 import { Achievements } from '@/components/sections/Achievements'
 import { Contact } from '@/components/sections/Contact'
 import { ChatWidget } from '@/components/ChatWidget'
+import { ScrollProgressTracker } from '@/components/interactive/ScrollProgress'
 
 export default function Home() {
   return (
@@ -26,6 +27,7 @@ export default function Home() {
       </main>
       <Footer />
       <ChatWidget />
+      <ScrollProgressTracker />
     </>
   )
 }

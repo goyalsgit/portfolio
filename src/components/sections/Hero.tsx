@@ -10,6 +10,8 @@ import { Button } from '@/components/ui/Button'
 import { BrowserFrame } from '@/components/preview/BrowserFrame'
 import { SplitText, EASE } from '@/components/motion/Reveal'
 import { DotsBackground } from '@/components/motion/DotsBackground'
+import { LiveLeetCode } from '@/components/interactive/LiveLeetCode'
+import { ConfettiButton } from '@/components/interactive/ConfettiButton'
 
 const bookflow = projects.find((p) => p.id === 'bookflow')!
 const drishtiq = projects.find((p) => p.id === 'drishtiq')!
@@ -65,9 +67,11 @@ export function Hero() {
 
           <motion.div {...fadeUp(0.7)} className="flex flex-wrap gap-4">
             <a href={siteConfig.resumeUrl} download="Devansh_Goyal_Resume.pdf" target="_blank" rel="noopener noreferrer">
-              <Button variant="primary" className="gap-2">
-                <Download size={16} /> Download Resume
-              </Button>
+              <ConfettiButton>
+                <Button variant="primary" className="gap-2">
+                  <Download size={16} /> Download Resume
+                </Button>
+              </ConfettiButton>
             </a>
             <a href="#projects">
               <Button variant="outline">See My Projects →</Button>
@@ -75,7 +79,8 @@ export function Hero() {
           </motion.div>
 
           <motion.div {...fadeUp(0.8)} className="flex flex-wrap gap-3 pt-2">
-            {codingProfiles.map((profile) => (
+            <LiveLeetCode username="Dev_code_01" />
+            {codingProfiles.slice(1).map((profile) => (
               <a
                 key={profile.platform}
                 href={profile.url}

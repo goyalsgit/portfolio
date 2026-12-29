@@ -25,6 +25,7 @@ import { projects } from '@/lib/data'
 import { Reveal, SplitText, EASE } from '@/components/motion/Reveal'
 import { CountUp } from '@/components/motion/CountUp'
 import { ProjectPreview, ProjectCardPreview } from '@/components/preview/ProjectPreview'
+import { ShareButton } from '@/components/interactive/ShareButton'
 
 export default function ProjectPage() {
   const params = useParams()
@@ -118,6 +119,7 @@ export default function ProjectPage() {
                     </Button>
                   </a>
                 )}
+                <ShareButton title={project.title} text={`Check out ${project.title}: ${project.subtitle}`} />
               </div>
             </motion.div>
           </div>

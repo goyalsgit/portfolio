@@ -8,6 +8,7 @@ import { Menu, X, FileText, Download } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { navLinks, siteConfig } from '@/lib/data'
 import { cn } from '@/lib/utils'
+import { CommandPalette } from '@/components/interactive/CommandPalette'
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -67,6 +68,7 @@ export function Header() {
 
         {/* Desktop Actions */}
         <div className="hidden lg:flex items-center gap-3">
+          <CommandPalette />
           {/* Resume Download Button */}
           <a 
             href={siteConfig.resumeUrl} 
