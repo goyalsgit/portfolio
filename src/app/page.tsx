@@ -11,6 +11,7 @@ import { Achievements } from '@/components/sections/Achievements'
 import { Contact } from '@/components/sections/Contact'
 import { ChatWidget } from '@/components/ChatWidget'
 import { ScrollProgressTracker } from '@/components/interactive/ScrollProgress'
+import { ConfessionWishCard } from '@/components/interactive/ConfessionWishCard'
 
 export default function Home() {
   return (
@@ -28,6 +29,7 @@ export default function Home() {
       <Footer />
       <ChatWidget />
       <ScrollProgressTracker />
+      <ConfessionWishCard />
     </>
   )
 }
