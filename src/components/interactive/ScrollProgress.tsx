@@ -66,11 +66,11 @@ export function ScrollProgressTracker() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="fixed bottom-6 right-6 z-50 bg-white border border-cream-300 rounded-full px-4 py-2 shadow-lg"
+        className="fixed bottom-8 right-8 z-40 bg-cream-50 border-2 border-cream-300 rounded-full px-5 py-3 shadow-xl"
       >
-        <div className="flex items-center gap-2 text-xs">
-          <span className="font-medium text-charcoal-900">{Math.round(progress * 100)}%</span>
-          <div className="w-16 h-1.5 bg-cream-200 rounded-full overflow-hidden">
+        <div className="flex items-center gap-3 text-sm">
+          <span className="font-semibold text-charcoal-900">{Math.round(progress * 100)}%</span>
+          <div className="w-20 h-2 bg-cream-200 rounded-full overflow-hidden">
             <motion.div
               className="h-full bg-accent-orange rounded-full"
               initial={{ width: 0 }}
@@ -78,7 +78,7 @@ export function ScrollProgressTracker() {
               transition={{ type: 'spring', stiffness: 160, damping: 24 }}
             />
           </div>
-          <span className="text-charcoal-700/60">{unlocked.length}/{milestones.length}</span>
+          <span className="text-charcoal-600 font-medium">{unlocked.length}/{milestones.length}</span>
         </div>
       </motion.div>
     </>
