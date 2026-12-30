@@ -4,14 +4,16 @@ import { Providers } from '@/components/Providers'
 import './globals.css'
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://portfolio-goyalsgit.vercel.app'),
   title: `${siteConfig.name} | ${siteConfig.title}`,
   description: siteConfig.description,
   keywords: [
     'Devansh Goyal',
     'portfolio',
-    'software engineer',
+    'data science',
+    'AI developer',
+    'machine learning',
     'full-stack developer',
-    'AI engineer',
     'LNMIIT',
     'BookFlow',
     'DrishtiQ',
@@ -21,12 +23,21 @@ export const metadata: Metadata = {
     title: `${siteConfig.name} | ${siteConfig.title}`,
     description: siteConfig.description,
     type: 'website',
-    images: ['/projects/bookflow/home.png'],
+    url: 'https://portfolio-goyalsgit.vercel.app',
+    images: [
+      {
+        url: '/projects/bookflow/home.png',
+        width: 1200,
+        height: 630,
+        alt: 'Devansh Goyal - Data Science & AI Developer',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${siteConfig.name} | ${siteConfig.title}`,
     description: siteConfig.description,
+    images: ['/projects/bookflow/home.png'],
   },
 }
 

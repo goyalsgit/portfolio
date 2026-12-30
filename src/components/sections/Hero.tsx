@@ -41,11 +41,14 @@ export function Hero() {
           </motion.p>
 
           <h1 className="space-y-2">
-            <span className="block font-serif font-bold text-5xl md:text-6xl lg:text-7xl text-charcoal-900 leading-[0.95]">
-              <SplitText text="Devansh Goyal" delay={0.1} stagger={0.1} />
+            <span className="block font-serif font-bold text-4xl md:text-5xl lg:text-6xl text-charcoal-900 leading-tight">
+              Devansh Goyal
             </span>
-            <span className="block font-serif italic font-normal text-3xl md:text-4xl lg:text-5xl text-accent-orange">
-              <SplitText text="Full-Stack & AI Engineer." delay={0.35} stagger={0.06} />
+            <span className="block font-serif italic font-normal text-2xl md:text-3xl lg:text-4xl text-accent-orange leading-tight">
+              Data Science & AI Developer
+            </span>
+            <span className="block text-base md:text-lg text-charcoal-700/80 font-sans font-normal">
+              | Full-Stack Engineer
             </span>
           </h1>
 
@@ -57,11 +60,7 @@ export function Hero() {
           <motion.div {...fadeUp(0.6)} className="border-l-4 border-accent-orange pl-6 py-3 bg-cream-50">
             <p className="label-text mb-2 text-charcoal-700">WHAT I&apos;M UP TO</p>
             <p className="text-charcoal-700 leading-relaxed">
-              Building <strong className="text-charcoal-900">DrishtiQ</strong>, an AI copilot for product issues, and solving DSA
-              daily: 700+ on LeetCode, rating 1820 (top 8%).{' '}
-              <span className="inline-flex items-center gap-1 px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium">
-                🎯 Open to Internships
-              </span>
+              Building <strong className="text-charcoal-900">BookFlow</strong>, a multi-tenant booking website with 0 double-bookings under concurrency, and <strong className="text-charcoal-900">DrishtiQ</strong>, an AI copilot for product issues. Solving DSA daily: 700+ on LeetCode, rating 1820 (top 8%).
             </p>
           </motion.div>
 

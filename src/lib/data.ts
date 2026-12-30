@@ -138,7 +138,7 @@ export const projects: Project[] = [
   {
     id: "bookflow",
     title: "BookFlow",
-    subtitle: "AI-Assisted Conflict-Safe Booking Platform",
+    subtitle: "Multi-Tenant Booking Website for Multiple Resources",
     excerpt:
       "A multi-tenant booking platform where two customers can never confirm the same slot. A Gemini assistant reads plain-English requests and extracts the booking details.",
     category: "fullstack",
