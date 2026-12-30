@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, FileText, Download } from 'lucide-react'
+import { Menu, X, Gift, Download } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { navLinks, siteConfig } from '@/lib/data'
 import { cn } from '@/lib/utils'
@@ -52,13 +52,14 @@ export function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <ul className="hidden lg:flex items-center gap-8">
+        <ul className="hidden lg:flex items-center gap-4 xl:gap-6">
           {navLinks.map((link) => (
             <li key={link.href}>
               <Link
                 href={getNavHref(link.href)}
-                className="text-xs font-medium tracking-widest text-charcoal-700 hover:text-accent-orange transition-colors duration-300 relative group"
+                className={cn('text-xs font-medium tracking-widest transition-colors duration-300 relative group whitespace-nowrap', link.href === '#good-vibes' ? 'surprise-nav inline-flex items-center gap-2 rounded-full border border-accent-orange/30 bg-accent-orange/10 px-3 py-2.5 text-accent-rust hover:bg-accent-orange hover:text-white focus-visible:outline-accent-orange' : 'text-charcoal-700 hover:text-accent-orange')}
               >
+                {link.href === '#good-vibes' && <Gift size={15} aria-hidden="true" className="surprise-gift" />}
                 {link.label}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent-orange transition-all duration-300 group-hover:w-full" />
               </Link>
@@ -118,9 +119,11 @@ export function Header() {
                   <Link
                     href={getNavHref(link.href)}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="block text-lg font-medium tracking-wide py-2 hover:text-accent-orange transition-colors"
+                    className={cn('flex items-center gap-3 text-lg font-medium tracking-wide py-2 transition-colors', link.href === '#good-vibes' ? 'rounded-xl bg-accent-orange/10 px-4 text-accent-rust' : 'hover:text-accent-orange')}
                   >
+                    {link.href === '#good-vibes' && <Gift size={20} aria-hidden="true" />}
                     {link.label}
+                    {link.href === '#good-vibes' && <span className="ml-auto text-xs">A gift for you ↗</span>}
                   </Link>
                 </motion.div>
               ))}

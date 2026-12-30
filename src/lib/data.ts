@@ -475,7 +475,7 @@ export const education = [
 ]
 
 export const navLinks = [
-  { href: "#good-vibes", label: "GOOD VIBES" },
+  { href: "#good-vibes", label: "UNWRAP ME" },
   { href: "#about", label: "ABOUT" },
   { href: "#projects", label: "PROJECTS" },
   { href: "#skills", label: "SKILLS" },

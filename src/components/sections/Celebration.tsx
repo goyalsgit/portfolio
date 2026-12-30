@@ -91,7 +91,7 @@ export function Celebration() {
   }
 
   return (
-    <section id="good-vibes" className="section-padding py-24 scroll-mt-24">
+    <section id="good-vibes" tabIndex={-1} className="section-padding py-24 scroll-mt-24 focus:outline-none">
       <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="label-text mb-4">A LITTLE CORNER OF THE INTERNET</p>

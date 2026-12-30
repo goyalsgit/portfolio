@@ -11,6 +11,7 @@ import { Achievements } from '@/components/sections/Achievements'
 import { Contact } from '@/components/sections/Contact'
 import { ChatWidget } from '@/components/ChatWidget'
 import { Celebration } from '@/components/sections/Celebration'
+import { SurpriseTab } from '@/components/interactive/SurpriseTab'
 
 export default function Home() {
   return (
@@ -19,15 +20,16 @@ export default function Home() {
       <main>
         <Hero />
         <StatsTicker />
-        <Celebration />
         <Manifesto />
         <Projects />
         <Skills />
         <Achievements />
         <Contact />
+        <Celebration />
       </main>
       <Footer />
       <ChatWidget />
+      <SurpriseTab />
     </>
   )
 }
